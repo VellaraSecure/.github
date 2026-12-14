@@ -1,3 +1,3 @@
 # VellaraSecure/.github
 
-Profil public de l'organisation (`profile/README.md`).
+Public organisation profile (`profile/README.md`).

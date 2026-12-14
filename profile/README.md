@@ -1,54 +1,50 @@
 # VELLARA
 
-**Couche de sécurité non-custodiale pour les trésoreries [Safe](https://safe.global).**
-VELLARA empêche qu'une signature aveugle vide un coffre, permet de le geler en urgence, et prépare
-la reprise de contrôle face aux attaques post-quantiques — sans jamais détenir les fonds.
-
-> *Non-custodial security layer for Safe treasuries: on-chain guardrails against blind signing,
-> emergency freeze, post-quantum recovery and a guaranteed unilateral exit for the client.*
+**A non-custodial security layer for [Safe](https://safe.global) treasuries.**
+VELLARA stops a blind signature from draining a vault, lets it be frozen in an emergency, and
+prepares the recovery of control against post-quantum attacks — without ever holding the funds.
 
 ---
 
-### Le problème
+### The problem
 
-Les plus grosses pertes récentes de trésoreries multisig ne viennent pas d'une clé cassée, mais
-d'**owners légitimes qui signent une transaction qu'ils ne voient pas vraiment** (interface
-compromise, `delegatecall` déguisé, `approve` illimité). Un multisig compte les signatures ; il ne
-vérifie pas ce qu'elles autorisent.
+The largest recent losses of multisig treasuries did not come from a broken key, but from
+**legitimate owners signing a transaction they could not really see** (compromised interface,
+disguised `delegatecall`, unlimited `approve`). A multisig counts signatures; it does not check what
+they authorise.
 
-### Comment VELLARA protège un Safe
+### How VELLARA protects a Safe
 
-| Barrière | Rôle |
+| Barrier | Role |
 |---|---|
-| **Co-signature de politique** | VELLARA devient un owner du Safe et ne co-signe que les transactions conformes à la politique du client (contrats et fonctions autorisés, destinataires, plafonds sur 24 h). |
-| **Guard on-chain** | Même avec toutes les signatures, le Safe refuse les `delegatecall`, les appels non listés, les `approve` non autorisés et les dépassements de plafond. |
-| **Filet de sécurité post-quantique** | Des gardiens signant avec **LMS** (signatures à base de hachage, résistantes au quantique) peuvent geler le coffre et, après un délai de 7 jours, remplacer des clés compromises. |
+| **Policy co-signing** | VELLARA becomes an owner of the Safe and only co-signs transactions that match the client's policy (allowed contracts and functions, recipients, 24-hour caps). |
+| **On-chain Guard** | Even with every signature, the Safe refuses `delegatecall`, unlisted calls, unauthorised `approve` and cap overruns. |
+| **Post-quantum safety net** | Guardians signing with **LMS** (hash-based, quantum-resistant signatures) can freeze the vault and, after a 7-day delay, replace compromised keys. |
 
-**Le client garde toujours la main** : il peut quitter VELLARA seul, par une **sortie unilatérale**
-programmée avec 7 jours de délai, que VELLARA ne peut pas bloquer. Seul un quorum de gardiens peut
-l'annuler, et uniquement pour déclencher une reprise lorsque les clés client ont été volées.
+**The client always stays in control**: they can leave VELLARA on their own through a **unilateral
+exit**, scheduled with a 7-day delay, that VELLARA cannot block. Only a guardian quorum can cancel
+it, and only to trigger a recovery when the client keys have been stolen.
 
-### Principes
+### Principles
 
-- **Non-custodial** : aucun fonds ni clé client chez VELLARA ; tout passe par le Safe du client.
-- **Double barrière** : moteur de politiques hors chaîne *et* Guard on-chain, indépendants.
-- **Rien d'irréversible en silence** : chaque gel, reprise ou sortie est public, horodaté et soumis à délai.
-- **Signatures liées à leur contexte** : impossible de rejouer une approbation périmée.
+- **Non-custodial**: VELLARA holds no client funds or keys; everything goes through the client's Safe.
+- **Two independent barriers**: an off-chain policy engine *and* an on-chain Guard.
+- **Nothing irreversible happens silently**: every freeze, recovery or exit is public, timestamped and time-locked.
+- **Context-bound signatures**: a stale approval can never be replayed.
 
-### État du projet
+### Project status
 
-- **Lot 1 — testnet** : contrats (Safe v1.5.0, Solidity), API de politiques et de co-signature,
-  back-office, espace client, tests unitaires, fuzz, invariants, E2E et test système sur
-  **Ethereum Sepolia**.
-- **Lot 2 — à venir** : application mobile de confirmation hors bande, grappe multi-HSM,
-  signatures ML-DSA, audit puis mainnet.
+- **Phase 1 — testnet**: contracts (Safe v1.5.0, Solidity), policy and co-signing API, back office,
+  client space, unit, fuzz, invariant, end-to-end and system tests on **Ethereum Sepolia**.
+- **Phase 2 — upcoming**: out-of-band confirmation mobile app, multi-HSM cluster, ML-DSA signatures,
+  audit, then mainnet.
 
-> ⚠️ Code non audité, **déployé uniquement sur réseaux de test**. Ne pas utiliser avec des fonds réels.
+> ⚠️ Unaudited code, **deployed on test networks only**. Do not use with real funds.
 
-### Technologies
+### Stack
 
 Solidity 0.8.28 · Foundry · Safe v1.5.0 · LMS (RFC 8554) · NestJS · PostgreSQL · Next.js · viem · SIWE · Playwright
 
 ---
 
-<sub>Les dépôts de code sont privés pendant la phase de développement.</sub>
+<sub>Code repositories are private during development.</sub>
