@@ -14,12 +14,13 @@ rules are never relaxed.
 
 | Repository | Content |
 |---|---|
-| [vellara](https://github.com/VellaraSecure/vellara) | Specifications, decisions, progress, documentation site; pins the five code repositories as submodules |
+| [vellara](https://github.com/VellaraSecure/vellara) | Specifications, decisions, progress; pins the five code repositories as submodules |
 | [vellara-contracts](https://github.com/VellaraSecure/vellara-contracts) | Foundry, Solidity 0.8.28, Safe v1.5.0 |
 | [vellara-backend](https://github.com/VellaraSecure/vellara-backend) | Rust API: Axum, SQLx, PostgreSQL, Alloy |
 | [vellara-web](https://github.com/VellaraSecure/vellara-web) | Next.js back office and client space, Rust/WebAssembly library |
 | [vellara-mobile](https://github.com/VellaraSecure/vellara-mobile) | Flutter app for Android and iOS with a Rust core |
 | [vellara-tests](https://github.com/VellaraSecure/vellara-tests) | Anvil demo, Sepolia system test, Playwright tests |
+| [vellara-docs](https://github.com/VellaraSecure/vellara-docs) | English documentation site (VitePress) |
 
 Commit a code change in its own repository. The main repository then records the new submodule
 pointer in a separate pull request.
