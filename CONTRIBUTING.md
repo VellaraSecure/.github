@@ -12,6 +12,10 @@ rules are never relaxed.
 
 ## Repositories
 
+The project repositories below require access. If a link returns a 404, check the signed-in
+account and your repository permissions. The [organisation profile](profile/README.md)
+and community guidelines are public.
+
 | Repository | Content |
 |---|---|
 | [vellara](https://github.com/VellaraSecure/vellara) | Specifications, decisions, progress; pins the five code repositories as submodules |
@@ -30,7 +34,8 @@ pointer in a separate pull request.
 - `main` holds released code. It only receives merges from `release/*` or `hotfix/*`.
 - `develop` is the integration branch. It receives `--no-ff` merges from `feature/*`, `fix/*`
   and `chore/*`.
-- One branch covers one step or one fix. Open the pull request against `develop`.
+- One branch covers one step or one fix. Target `develop` when the repository has that branch.
+  For the standalone documentation site and this community repository, target `main` through a pull request.
 
 ## Commits
 
@@ -47,6 +52,9 @@ Scopes: `contracts`, `backend`, `bo`, `frontend`, `mobile`, `demo`, `ci`, `docs`
 
 - Explain what changes, why, and how you tested it.
 - Add tests for every change of behaviour, and update the documentation.
+- For changes to `vellara-docs`, run `npm ci` and `npm run build` from its root. Check the
+  affected navigation links and page anchors in the built preview. For a README change,
+  try the commands from the documented working directory.
 - Run the checks of the repository before pushing. Its README lists them, for example
   `forge test` and `slither . --fail-high` for the contracts, `cargo fmt --check`,
   `cargo clippy` and `cargo test` for the API, `npm test` for the web apps, `flutter test` and

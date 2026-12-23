@@ -8,21 +8,22 @@ VELLARA protects Safe treasuries. We treat every vulnerability report as a prior
   `Deploy.s.sol` refuses any other network, and the API refuses to start in production until a
   hardware security module (HSM) is integrated.
 - **Not audited yet.** The external audit of the contracts is planned before any pilot.
-  The internal review is published in
-  [`docs/AUDIT-LOT3.md`](https://github.com/VellaraSecure/vellara/blob/main/docs/AUDIT-LOT3.md) (French).
+  The [internal engineering review](https://github.com/VellaraSecure/vellara/blob/main/docs/AUDIT-LOT3.md)
+  is available in French to collaborators with repository access.
 - **Supported version:** the `main` branch of each repository.
 
 ## Report a vulnerability
 
 Do not open a public issue, discussion or pull request.
 
-Report privately through GitHub: open the affected repository, then **Security** ›
-**Report a vulnerability**. Include:
+If the affected repository offers **Security** › **Report a vulnerability**, use that private form.
+If the form is unavailable, contact a maintainer directly through an established private channel.
+Ask for a confidential reporting route before sharing technical details. This public profile
+does not accept vulnerability reports through issues or pull requests.
 
-- the repository, commit and component concerned;
-- what an attacker can do, and under which assumptions;
-- the steps to reproduce, or a proof of concept on a local chain or your own testnet deployment;
-- a suggested fix, if you have one.
+In your private report, include the component and commit, expected and observed behaviour,
+impact, and a minimal reproduction using synthetic data on a system you control.
+Remove secrets, private keys, session tokens, pairing files and customer data.
 
 We will:
 
